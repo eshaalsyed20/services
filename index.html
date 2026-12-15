@@ -77,7 +77,9 @@ footer .w{grid-template-columns:1fr 1fr}.cta3{grid-template-columns:1fr}.hero .p
 .bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--blue);padding-bottom:env(safe-area-inset-bottom,0px)}.bar a{color:#fff;text-align:center;padding:15px;font-weight:700;font-size:13px;text-transform:uppercase}.bar a+a{border-left:1px solid #ffffff66}}
 @media(max-width:560px){.grid,form{grid-template-columns:1fr}.pr.grid,.gal{grid-template-columns:1fr 1fr}.gal{gap:10px}.gal .ph{height:140px}.pr .card{padding:16px 8px}.pr .card p{font-size:13px}section{padding:44px 0}.ct{padding:22px}.w{padding:0 16px}header .w{height:60px}.logo{font-size:22px}.logo small{font-size:9px}h1{font-size:42px}.hero .w{gap:24px}.hero{padding-top:28px}.hero .ph{height:240px}.about .ph{height:250px}.row .btn{flex:1 1 100%;justify-content:center}.rate{font-size:12px;gap:8px}.why{padding:18px;gap:18px 10px}.why div:last-child{grid-column:1/-1}.act{flex-wrap:wrap}.big{font-size:52px}.map{height:240px}footer .w{grid-template-columns:1fr}.card .im{height:170px}}
 
-</style></head><body>
+</style><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>#lmap{position:absolute;inset:0;z-index:0;display:none;background:#e8e6e0}#lmap.on{display:block}.leaflet-container{font-family:inherit}.pin{background:none;border:0}.leaflet-popup-content{margin:10px 14px;font-size:13px;line-height:1.4}</style>
+</head><body>
 <header><div class="w"><a href="#home" class="logo">Shah Hassan<small>Technical Services Est.</small></a>
 <button class="hb" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('o')">☰</button>
 <nav onclick="this.classList.remove('o')"><a href="#home">Home</a><a href="#about">About Us</a><a href="#services">Services</a><a href="#work">Our Work</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
@@ -112,7 +114,7 @@ footer .w{grid-template-columns:1fr 1fr}.cta3{grid-template-columns:1fr}.hero .p
 
 <section><div class="w"><div class="cov"><div class="rv0"><h2>Providing technical services across the UAE</h2><p>From our base in Dubai, we provide air conditioning, chiller and refrigeration services to homes and businesses across all seven Emirates.</p><p><b>📍 Al Barsha, Dubai</b><br>NO 301 RAG Tower, Al Barsha Business Centre, Office No. 313, Al Barsha First</p>
 <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=25.1141322,55.2024662">Get directions →</a></div>
-<div class="mapw"><div class="fb"><b style="font-size:34px">📍</b><b>Shah Hassan Technical Services Est.</b><span>NO 301 RAG Tower, Al Barsha Business Centre,<br>Office No. 313, Al Barsha First, Dubai</span><a class="btn p" target="_blank" rel="noopener" href="https://maps.app.goo.gl/Mhid2TxFJ1XR4aYr9">Open in Google Maps →</a></div><iframe class="map" title="Map of Shah Hassan Technical Services Est." src="https://maps.google.com/maps?q=Shah+Hassan+Technical+Services+Est,+NO+301+RAG+Tower,+Al+Barsha+Business+Centre,+Al+Barsha+First,+Dubai&amp;ll=25.1141322,55.2024662&amp;hl=en&amp;z=17&amp;output=embed" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe><a class="chip" target="_blank" rel="noopener" href="https://maps.app.goo.gl/Mhid2TxFJ1XR4aYr9">Open in Google Maps ↗</a></div>
+<div class="mapw"><div class="fb"><b style="font-size:34px">📍</b><b>Shah Hassan Technical Services Est.</b><span>NO 301 RAG Tower, Al Barsha Business Centre,<br>Office No. 313, Al Barsha First, Dubai</span><a class="btn p" target="_blank" rel="noopener" href="https://maps.app.goo.gl/Mhid2TxFJ1XR4aYr9">Open in Google Maps →</a></div><div id="lmap" role="img" aria-label="Map of Shah Hassan Technical Services Est."></div><a class="chip" target="_blank" rel="noopener" href="https://maps.app.goo.gl/Mhid2TxFJ1XR4aYr9">Open in Google Maps ↗</a></div>
 <div><div class="lbl">Frequently asked questions</div>
 <details><summary>Do you provide 24-hour AC repair?</summary><p>Yes, our team is available 24 hours. Call or WhatsApp to arrange assistance.</p></details>
 <details><summary>Do you repair chillers?</summary><p>Yes, we offer chiller diagnostics, repair and maintenance.</p></details>
@@ -148,4 +150,21 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 const rvs=[...document.querySelectorAll('.rv0')];rvs.forEach(e=>io.observe(e));const chk=()=>rvs.forEach(e=>{if(!e.classList.contains('in')&&e.getBoundingClientRect().top<innerHeight*.92)e.classList.add('in')});['scroll','resize','load'].forEach(t=>addEventListener(t,chk,{passive:true,capture:true}));setInterval(chk,300);chk();
 document.querySelectorAll('[data-n]').forEach(el=>{const t=+el.dataset.n,dec=t%1?1:0;new IntersectionObserver((x,o)=>{if(x[0].isIntersecting){o.disconnect();let s=null;const f=ts=>{s=s||ts;const k=Math.min((ts-s)/1200,1);el.textContent=(t*k).toFixed(dec);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}}).observe(el)});
 addEventListener('scroll',()=>document.querySelectorAll('[data-px]').forEach(i=>{const r=i.parentElement.getBoundingClientRect();i.style.objectPosition='50% '+(50+(r.top/innerHeight-.3)*14)+'%'}),{passive:true});
+
+
+/* Map: Leaflet + OpenStreetMap drawn directly in the page (no iframe, nothing to block). Fallback card remains if it can't load. */
+(function(){const el=document.getElementById('lmap');if(!el)return;
+const pos=[25.1141322,55.2024662],link='https://maps.app.goo.gl/Mhid2TxFJ1XR4aYr9';
+function init(){if(!window.L||el.classList.contains('on'))return;
+ try{el.classList.add('on');
+ const m=L.map(el,{center:pos,zoom:17,scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false,zoomControl:true,attributionControl:true});
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(m);
+ const icon=L.divIcon({className:'pin',iconSize:[34,44],iconAnchor:[17,42],popupAnchor:[0,-38],html:'<svg width="34" height="44" viewBox="0 0 34 44"><path d="M17 1C8.7 1 2 7.5 2 15.6 2 26 17 43 17 43s15-17 15-27.400C32 7.500 25.300 1 17 1z" fill="#d93025" stroke="#fff" stroke-width="2"/><circle cx="17" cy="15.600" r="5.500" fill="#fff"/></svg>'});
+ L.marker(pos,{icon:icon,title:'Shah Hassan Technical Services Est.'}).addTo(m).bindPopup('<b>Shah Hassan Technical Services Est.</b><br>NO 301 RAG Tower, Al Barsha Business Centre, Office No. 313, Al Barsha First, Dubai<br><a href="'+link+'" target="_blank" rel="noopener">Open in Google Maps</a>').openPopup();
+ setTimeout(function(){m.invalidateSize()},300);
+ }catch(e){el.classList.remove('on')}}
+function load(){if(window.L)return init();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';s.onload=init;document.head.appendChild(s)}
+function go(){setTimeout(load,200)}
+if(document.readyState==='complete')go();else addEventListener('load',go,{once:true});
+})();
 </script></body></html>
